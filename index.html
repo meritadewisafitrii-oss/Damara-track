@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" class="booting">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Damara Mobile Tracker - technician attendance and field work activity tracking for PT Damara Rekayasa Solusi." />
+  <meta name="theme-color" content="#1A73E8" />
+  <title>Damara Mobile Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A73E8'/%3E%3Cpath d='M20 17h11a15 15 0 0 1 0 30H20z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script>
+    /* Anti-flash bootstrap: apply the stored theme before the first paint. */
+    (function () {
+      var theme = null;
+      try {
+        var raw = window.localStorage.getItem('dmt.theme');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed === 'dark' || parsed === 'light') theme = parsed;
+        }
+      } catch (error) {
+        theme = null;
+      }
+      if (!theme) {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+
+      /* Safety net: never leave the page permanently hidden if a module fails. */
+      window.setTimeout(function () {
+        document.documentElement.classList.remove('booting');
+      }, 3000);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Inline icon sprite: no external icon library is used. -->
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-dashboard" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7.5" height="7.5" rx="1.6" />
+      <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6" />
+      <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6" />
+      <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6" />
+    </symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8.2 12.4 2.6 2.6 5-5.6" />
+    </symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24">
+      <path d="M9 4.5h6a1 1 0 0 1 1 1V7H8V5.5a1 1 0 0 1 1-1Z" />
+      <path d="M8 5.5H6.5A1.5 1.5 0 0 0 5 7v12.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V7a1.5 1.5 0 0 0-1.5-1.5H16" />
+      <path d="M9 11h6M9 15h4" />
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7.5V12l3 1.8" />
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3.2" />
+      <path d="M12 2.6v2.8M12 18.6v2.8M4.3 7.2l2.4 1.4M17.3 15.4l2.4 1.4M4.3 16.8l2.4-1.4M17.3 8.6l2.4-1.4" />
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2 17 7M7 17l-1.8 1.8" />
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20.5 14.6A8.7 8.7 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1Z" />
+    </symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24">
+      <path d="M14.5 4H18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3.5" />
+      <path d="m9.5 8-4 4 4 4" />
+      <path d="M5.5 12H15" />
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" />
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="m16 16 4.5 4.5" />
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 4v11" />
+      <path d="m7.5 10.5 4.5 4.5 4.5-4.5" />
+      <path d="M5 20h14" />
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16" />
+      <path d="M9 7V5.2a1.2 1.2 0 0 1 1.2-1.2h3.6A1.2 1.2 0 0 1 15 5.2V7" />
+      <path d="m6.2 7 .9 12.1A1.9 1.9 0 0 0 9 21h6a1.9 1.9 0 0 0 1.9-1.9L17.8 7" />
+      <path d="M10 11v6M14 11v6" />
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 1 0-2.3 6.4" />
+      <path d="M20 4.5V11h-6.5" />
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <path d="M12 3 2.6 20h18.8L12 3Z" />
+      <path d="M12 9v5" />
+      <path d="M12 17.2v.1" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m4.5 12.5 5 5 10-11" />
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18" />
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="3.5" />
+      <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2.4" />
+      <path d="M8 3v4M16 3v4M3.5 10h17" />
+    </symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24">
+      <path d="M4 6h16M7 12h10M10 18h4" />
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3 5 6v6c0 4.2 2.8 7.4 7 9 4.2-1.6 7-4.8 7-9V6l-7-3Z" />
+      <path d="m9 12 2 2 4-4" />
+    </symbol>
+  </svg>
+
+  <!-- ======================================================================
+       Login screen (session simulation)
+       ====================================================================== -->
+  <div class="login" id="login-screen">
+    <section class="login__brand" aria-label="About Damara Mobile Tracker">
+      <div>
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">D</span>
+          <span class="brand__text">
+            <strong>Damara</strong>
+            <small>Mobile Tracker</small>
+          </span>
+        </div>
+        <h1 class="login__headline">Field operations,<br />tracked in one place.</h1>
+        <p class="login__subhead">
+          Technician attendance and work activity monitoring for PT Damara Rekayasa Solusi.
+          Built as a mobile-first UTS project with MVVM and LocalStorage.
+        </p>
+        <ul class="login__features">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg><span>Daily attendance with duplicate protection</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clipboard" /></svg><span>Reactive work log feed without page reloads</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg><span>Offline persistence with defensive storage handling</span></li>
+        </ul>
+      </div>
+      <p class="login__foot">v1.0.0 &middot; Client-side demo authentication</p>
+    </section>
+
+    <section class="login__panel" aria-labelledby="login-title">
+      <form class="login__form" id="login-form" novalidate>
+        <div>
+          <h2 class="login__title" id="login-title">Technician sign in</h2>
+          <p class="login__subtitle">Enter your name and the demo password to open the dashboard.</p>
+        </div>
+
+        <div class="field" id="login-name-field">
+          <label for="login-name">Technician name <span class="req" aria-hidden="true">*</span></label>
+          <input id="login-name" name="technicianName" type="text" autocomplete="name" placeholder="e.g. Dimas Pratama" required aria-describedby="login-name-error" />
+          <p class="field__error" id="login-name-error" role="alert" hidden></p>
+        </div>
+
+        <div class="field" id="login-password-field">
+          <label for="login-password">Password <span class="req" aria-hidden="true">*</span></label>
+          <div class="login__password">
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter demo password" required aria-describedby="login-password-error" />
+            <button type="button" class="login__toggle" id="login-password-toggle" aria-label="Show password">Show</button>
+          </div>
+          <p class="field__error" id="login-password-error" role="alert" hidden></p>
+        </div>
+
+        <p class="login__demo">
+          Demo credentials: any technician name (min. 3 characters) and password
+          <code>damara123</code>.
+        </p>
+
+        <button type="submit" class="btn btn--primary btn--block" id="login-submit">
+          <svg class="icon" aria-hidden="true"><use href="#i-logout" /></svg>
+          <span>Sign in</span>
+        </button>
+
+        <p class="form__hint">
+          This is a local authentication simulation. The session is stored in this browser only.
+        </p>
+      </form>
+    </section>
+  </div>
+
+  <!-- ======================================================================
+       Application shell
+       ====================================================================== -->
+  <div class="app" id="app" hidden>
+    <aside class="sidebar" aria-label="Sidebar navigation">
+      <a class="brand" href="#/dashboard" aria-label="Damara Mobile Tracker dashboard">
+        <span class="brand__mark" aria-hidden="true">D</span>
+        <span class="brand__text">
+          <strong>Damara</strong>
+          <small>Mobile Tracker</small>
+        </span>
+      </a>
+
+      <nav class="nav nav--sidebar" aria-label="Main navigation">
+        <a class="nav__link" href="#/dashboard" data-route="dashboard">
+          <svg class="icon" aria-hidden="true"><use href="#i-dashboard" /></svg><span>Dashboard</span>
+        </a>
+        <a class="nav__link" href="#/attendance" data-route="attendance">
+          <svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg><span>Attendance</span>
+        </a>
+        <a class="nav__link" href="#/worklogs" data-route="worklogs">
+          <svg class="icon" aria-hidden="true"><use href="#i-clipboard" /></svg><span>Work Logs</span>
+        </a>
+        <a class="nav__link" href="#/history" data-route="history">
+          <svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg><span>History</span>
+        </a>
+        <a class="nav__link" href="#/settings" data-route="settings">
+          <svg class="icon" aria-hidden="true"><use href="#i-settings" /></svg><span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" class="theme-switch__btn" data-theme-value="light" aria-pressed="false">
+            <svg class="icon" aria-hidden="true"><use href="#i-sun" /></svg><span>Light</span>
+          </button>
+          <button type="button" class="theme-switch__btn" data-theme-value="dark" aria-pressed="false">
+            <svg class="icon" aria-hidden="true"><use href="#i-moon" /></svg><span>Dark</span>
+          </button>
+        </div>
+        <p class="sidebar__meta">PT Damara Rekayasa Solusi<br /><span>v1.0.0 &middot; UTS Project</span></p>
+      </div>
+    </aside>
+
+    <div class="app__body">
+      <header class="topbar">
+        <div class="topbar__lead">
+          <span class="brand__mark brand__mark--sm" aria-hidden="true">D</span>
+          <div class="topbar__titles">
+            <p class="topbar__eyebrow">Field operations</p>
+            <h1 class="topbar__title" id="page-title">Dashboard</h1>
+          </div>
+        </div>
+        <div class="topbar__actions">
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle color theme">
+            <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun" /></svg>
+            <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon" /></svg>
+          </button>
+          <div class="user-chip">
+            <span class="user-chip__avatar" id="user-initials" aria-hidden="true">?</span>
+            <span class="user-chip__name" id="user-name">Technician</span>
+          </div>
+          <button type="button" class="icon-btn icon-btn--danger" id="logout-btn" aria-label="Log out" title="Log out">
+            <svg class="icon" aria-hidden="true"><use href="#i-logout" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="main" tabindex="-1">
+        <!-- ============================ DASHBOARD ============================ -->
+        <section class="view" id="view-dashboard" data-view="dashboard" aria-labelledby="page-title">
+          <section class="card card--hero" aria-labelledby="dash-name">
+            <div class="hero__content">
+              <p class="hero__eyebrow" id="dash-greeting">Welcome back</p>
+              <h2 class="hero__title">Hello, <span id="dash-name">Technician</span></h2>
+              <p class="hero__meta">
+                <svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg>
+                <span id="dash-date">&mdash;</span>
+                <span class="dot" aria-hidden="true"></span>
+                <span id="dash-clock">--:--:--</span>
+              </p>
+              <div class="hero__status">
+                <span class="badge" id="dash-status-badge" data-status="none">Not checked in</span>
+                <span class="hero__status-note" id="dash-status-note">Submit your attendance to start the day.</span>
+              </div>
+            </div>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#/attendance" id="quick-attendance">
+                <svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg><span>Record attendance</span>
+              </a>
+              <a class="btn btn--ghost" href="#/worklogs" id="quick-worklog">
+                <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg><span>Add work log</span>
+              </a>
+            </div>
+          </section>
+
+          <div class="stat-grid" aria-label="Summary statistics">
+            <article class="card stat">
+              <span class="stat__icon" aria-hidden="true"><svg class="icon"><use href="#i-check-circle" /></svg></span>
+              <p class="stat__label">Attendance records</p>
+              <p class="stat__value" id="stat-attendance">0</p>
+              <p class="stat__hint" id="stat-attendance-hint">All time</p>
+            </article>
+            <article class="card stat">
+              <span class="stat__icon stat__icon--navy" aria-hidden="true"><svg class="icon"><use href="#i-clipboard" /></svg></span>
+              <p class="stat__label">Work logs</p>
+              <p class="stat__value" id="stat-worklogs">0</p>
+              <p class="stat__hint" id="stat-worklogs-hint">All time</p>
+            </article>
+            <article class="card stat">
+              <span class="stat__icon stat__icon--green" aria-hidden="true"><svg class="icon"><use href="#i-check" /></svg></span>
+              <p class="stat__label">Present entries</p>
+              <p class="stat__value" id="stat-present">0</p>
+              <p class="stat__hint">All time</p>
+            </article>
+            <article class="card stat">
+              <span class="stat__icon stat__icon--amber" aria-hidden="true"><svg class="icon"><use href="#i-calendar" /></svg></span>
+              <p class="stat__label">Today</p>
+              <p class="stat__value" id="stat-today">0</p>
+              <p class="stat__hint">Attendance today</p>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <section class="card" aria-labelledby="recent-title">
+              <div class="card__header">
+                <h3 id="recent-title">Recent activity</h3>
+                <a class="link" href="#/history">View all</a>
+              </div>
+              <ul class="feed" id="dash-recent"></ul>
+              <div class="empty" id="dash-empty" hidden>
+                <span class="empty__icon" aria-hidden="true"><svg class="icon"><use href="#i-clipboard" /></svg></span>
+                <p class="empty__title">No activity yet</p>
+                <p class="empty__text">Submit your first work log and it will appear here instantly.</p>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="today-title">
+              <div class="card__header">
+                <h3 id="today-title">Today at a glance</h3>
+                <span class="pill" id="dash-today-pill">0 today</span>
+              </div>
+              <ul class="breakdown" id="dash-breakdown"></ul>
+              <div class="empty" id="dash-breakdown-empty" hidden>
+                <span class="empty__icon" aria-hidden="true"><svg class="icon"><use href="#i-calendar" /></svg></span>
+                <p class="empty__title">No attendance today</p>
+                <p class="empty__text">Attendance submitted today will be summarised here.</p>
+              </div>
+              <p class="card__note">Counts are calculated from stored attendance records for the current date.</p>
+            </section>
+          </div>
+        </section>
+
+        <!-- ============================ ATTENDANCE =========================== -->
+        <section class="view" id="view-attendance" data-view="attendance" aria-labelledby="page-title" hidden>
+          <div class="grid-2">
+            <section class="card" aria-labelledby="attendance-form-title">
+              <div class="card__header">
+                <h2 id="attendance-form-title">Attendance form</h2>
+                <span class="pill">Daily check-in</span>
+              </div>
+              <form class="form" id="attendance-form" novalidate>
+                <div class="field" id="att-name-field">
+                  <label for="att-name">Technician name <span class="req" aria-hidden="true">*</span></label>
+                  <input id="att-name" name="technicianName" type="text" autocomplete="name" placeholder="e.g. Dimas Pratama" required aria-describedby="att-name-error" />
+                  <p class="field__error" id="att-name-error" role="alert" hidden></p>
+                </div>
+                <div class="field" id="att-status-field">
+                  <label for="att-status">Attendance status <span class="req" aria-hidden="true">*</span></label>
+                  <select id="att-status" name="status" required aria-describedby="att-status-error">
+                    <option value="">Select a status&hellip;</option>
+                    <option value="Present">Present</option>
+                    <option value="Permission">Permission</option>
+                    <option value="Sick">Sick</option>
+                  </select>
+                  <p class="field__error" id="att-status-error" role="alert" hidden></p>
+                </div>
+                <button class="btn btn--primary btn--block" type="submit" id="att-submit">
+                  <svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span>Submit attendance</span>
+                </button>
+                <p class="form__hint">One attendance record per technician per day. Duplicate submissions are rejected.</p>
+              </form>
+            </section>
+
+            <section class="card" aria-labelledby="attendance-status-title">
+              <div class="card__header">
+                <h2 id="attendance-status-title">Today's status</h2>
+              </div>
+              <div class="status-panel">
+                <p class="status-panel__label">Your current status</p>
+                <p class="status-panel__value"><span class="badge" id="att-today-badge" data-status="none">Not checked in</span></p>
+                <p class="status-panel__meta" id="att-today-meta">No attendance submitted for today.</p>
+              </div>
+              <div class="card__header card__header--sub">
+                <h3>Recent attendance</h3>
+                <a class="link" href="#/history">History</a>
+              </div>
+              <ul class="mini-list" id="att-recent"></ul>
+              <div class="empty" id="att-recent-empty" hidden>
+                <span class="empty__icon" aria-hidden="true"><svg class="icon"><use href="#i-check-circle" /></svg></span>
+                <p class="empty__title">No attendance records</p>
+                <p class="empty__text">Submitted attendance will be listed here.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ============================ WORK LOGS ============================ -->
+        <section class="view" id="view-worklogs" data-view="worklogs" aria-labelledby="page-title" hidden>
+          <div class="grid-2 grid-2--wide">
+            <section class="card" aria-labelledby="worklog-form-title">
+              <div class="card__header">
+                <h2 id="worklog-form-title">Work activity</h2>
+                <span class="pill">Field log</span>
+              </div>
+              <form class="form" id="worklog-form" novalidate>
+                <div class="form__row">
+                  <div class="field" id="wl-name-field">
+                    <label for="wl-name">Technician name <span class="req" aria-hidden="true">*</span></label>
+                    <input id="wl-name" name="technicianName" type="text" autocomplete="name" placeholder="e.g. Rina Kartika" required aria-describedby="wl-name-error" />
+                    <p class="field__error" id="wl-name-error" role="alert" hidden></p>
+                  </div>
+                  <div class="field" id="wl-status-field">
+                    <label for="wl-status">Attendance status <span class="req" aria-hidden="true">*</span></label>
+                    <select id="wl-status" name="status" required aria-describedby="wl-status-error">
+                      <option value="">Select a status&hellip;</option>
+                      <option value="Present">Present</option>
+                      <option value="Permission">Permission</option>
+                      <option value="Sick">Sick</option>
+                    </select>
+                    <p class="field__error" id="wl-status-error" role="alert" hidden></p>
+                  </div>
+                </div>
+                <div class="field" id="wl-desc-field">
+                  <label for="wl-desc">Work description <span class="req" aria-hidden="true">*</span></label>
+                  <textarea id="wl-desc" name="jobDesc" rows="4" maxlength="280" placeholder="Describe the field work performed, the site, and the outcome." required aria-describedby="wl-desc-error wl-desc-hint"></textarea>
+                  <div class="field__footer">
+                    <p class="field__hint" id="wl-desc-hint">Minimum 5 characters. Be specific and concise.</p>
+                    <p class="counter" id="wl-counter">0 / 280</p>
+                  </div>
+                  <p class="field__error" id="wl-desc-error" role="alert" hidden></p>
+                </div>
+                <button class="btn btn--primary btn--block" type="submit" id="wl-submit">
+                  <svg class="icon" aria-hidden="true"><use href="#i-plus" /></svg><span>Submit activity</span>
+                </button>
+                <p class="form__hint">The activity is stored with a unique ID and an ISO timestamp, then added to the live feed.</p>
+              </form>
+            </section>
+
+            <section class="card" aria-labelledby="worklog-feed-title">
+              <div class="card__header">
+                <h3 id="worklog-feed-title">Live feed</h3>
+                <span class="pill" id="wl-feed-count">0 logs</span>
+              </div>
+              <ul class="feed" id="wl-feed"></ul>
+              <div class="empty" id="wl-feed-empty" hidden>
+                <span class="empty__icon" aria-hidden="true"><svg class="icon"><use href="#i-clipboard" /></svg></span>
+                <p class="empty__title">The feed is empty</p>
+                <p class="empty__text">New work logs appear here immediately after submission.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ============================= HISTORY ============================= -->
+        <section class="view" id="view-history" data-view="history" aria-labelledby="page-title" hidden>
+          <section class="card filters" aria-labelledby="filters-title">
+            <div class="card__header">
+              <h2 id="filters-title">Activity history</h2>
+              <div class="segmented" role="tablist" aria-label="History type">
+                <button type="button" class="segmented__btn" role="tab" id="history-tab-worklogs" data-tab="worklogs" aria-selected="true" aria-controls="history-panel">Work logs</button>
+                <button type="button" class="segmented__btn" role="tab" id="history-tab-attendance" data-tab="attendance" aria-selected="false" aria-controls="history-panel">Attendance</button>
+              </div>
+            </div>
+            <div class="filters__grid">
+              <div class="field">
+                <label for="history-search">Search technician</label>
+                <input id="history-search" type="search" placeholder="Search by name" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="history-status">Status</label>
+                <select id="history-status">
+                  <option value="all">All statuses</option>
+                  <option value="Present">Present</option>
+                  <option value="Permission">Permission</option>
+                  <option value="Sick">Sick</option>
+                </select>
+              </div>
+              <div class="field field--date">
+                <label for="history-date">Date</label>
+                <input id="history-date" type="date" />
+              </div>
+              <div class="field">
+                <label class="sr-only" for="history-reset">Reset filters</label>
+                <button type="button" class="btn btn--ghost" id="history-reset">
+                  <svg class="icon" aria-hidden="true"><use href="#i-filter" /></svg><span>Reset</span>
+                </button>
+              </div>
+            </div>
+            <div class="filters__footer">
+              <p class="filters__count" id="history-count" aria-live="polite">0 records</p>
+              <button type="button" class="btn btn--danger-ghost btn--sm" id="history-clear-all">
+                <svg class="icon" aria-hidden="true"><use href="#i-trash" /></svg><span>Clear history</span>
+              </button>
+            </div>
+          </section>
+
+          <div id="history-panel" role="tabpanel" aria-labelledby="history-tab-worklogs">
+            <ul class="log-list" id="history-list"></ul>
+            <div class="empty empty--card" id="history-empty" hidden>
+              <span class="empty__icon" aria-hidden="true"><svg class="icon"><use href="#i-search" /></svg></span>
+              <p class="empty__title" id="history-empty-title">No records yet</p>
+              <p class="empty__text" id="history-empty-text">Records will appear here after submission.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================= SETTINGS ============================ -->
+        <section class="view" id="view-settings" data-view="settings" aria-labelledby="page-title" hidden>
+          <div class="settings-grid">
+            <section class="card" aria-labelledby="appearance-title">
+              <div class="card__header">
+                <h2 id="appearance-title">Appearance</h2>
+              </div>
+              <div class="setting">
+                <div class="setting__info">
+                  <p class="setting__title">Color theme</p>
+                  <p class="setting__desc">Light and dark themes apply to every screen and are saved on this device.</p>
+                </div>
+                <div class="setting__control">
+                  <fieldset class="theme-options">
+                    <legend class="sr-only">Color theme</legend>
+                    <label class="theme-option">
+                      <input type="radio" name="theme" value="light" />
+                      <span class="theme-option__face"><svg class="icon" aria-hidden="true"><use href="#i-sun" /></svg>Light</span>
+                    </label>
+                    <label class="theme-option">
+                      <input type="radio" name="theme" value="dark" />
+                      <span class="theme-option__face"><svg class="icon" aria-hidden="true"><use href="#i-moon" /></svg>Dark</span>
+                    </label>
+                  </fieldset>
+                </div>
+              </div>
+              <div class="setting">
+                <div class="setting__info">
+                  <p class="setting__title">Default attendance status</p>
+                  <p class="setting__desc">Pre-fills the attendance and work log forms. You can still change it per submission.</p>
+                </div>
+                <div class="setting__control">
+                  <label class="sr-only" for="pref-default-status">Default attendance status</label>
+                  <select id="pref-default-status">
+                    <option value="">No default</option>
+                    <option value="Present">Present</option>
+                    <option value="Permission">Permission</option>
+                    <option value="Sick">Sick</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <section class="card" aria-labelledby="session-title">
+              <div class="card__header">
+                <h2 id="session-title">Active session</h2>
+              </div>
+              <div class="setting">
+                <div class="setting__info">
+                  <p class="setting__title" id="settings-user">Technician</p>
+                  <p class="setting__desc" id="settings-since">Signed in just now</p>
+                </div>
+                <div class="setting__control">
+                  <button type="button" class="btn btn--ghost btn--sm" id="settings-logout">
+                    <svg class="icon" aria-hidden="true"><use href="#i-logout" /></svg><span>Log out</span>
+                  </button>
+                </div>
+              </div>
+              <div class="setting">
+                <div class="setting__info">
+                  <p class="setting__title">Local storage</p>
+                  <p class="setting__desc">All records stay in this browser. Nothing is sent to a server.</p>
+                </div>
+                <div class="setting__control">
+                  <p class="storage-note" id="settings-storage-state" data-tone="ok">Checking&hellip;</p>
+                </div>
+              </div>
+              <p class="card__note" id="settings-storage-detail">Storage is used for the session, attendance, work logs, theme, and preferences.</p>
+            </section>
+
+            <section class="card card--wide" aria-labelledby="data-title">
+              <div class="card__header">
+                <h2 id="data-title">Data and storage</h2>
+              </div>
+              <div class="setting">
+                <div class="setting__info">
+                  <p class="setting__title">Export backup</p>
+                  <p class="setting__desc">Download attendance, work logs, preferences, and the active session as a JSON file.</p>
+                </div>
+                <div class="setting__control">
+                  <button type="button" class="btn btn--soft btn--sm" id="export-btn">
+                    <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg><span>Export JSON</span>
+                  </button>
+                </div>
+              </div>
+              <div class="setting">
+                <div class="setting__info">
+                  <p class="setting__title">Restore demo data</p>
+                  <p class="setting__desc">Replaces current records with the sample dataset used for this UTS demonstration.</p>
+                </div>
+                <div class="setting__control">
+                  <button type="button" class="btn btn--ghost btn--sm" id="reset-demo-btn">
+                    <svg class="icon" aria-hidden="true"><use href="#i-refresh" /></svg><span>Restore demo</span>
+                  </button>
+                </div>
+              </div>
+              <div class="setting">
+                <div class="setting__info">
+                  <p class="setting__title">Delete work logs</p>
+                  <p class="setting__desc">Permanently removes every stored work activity after confirmation.</p>
+                </div>
+                <div class="setting__control">
+                  <button type="button" class="btn btn--danger-ghost btn--sm" id="clear-worklogs-btn">
+                    <svg class="icon" aria-hidden="true"><use href="#i-trash" /></svg><span>Clear work logs</span>
+                  </button>
+                </div>
+              </div>
+              <div class="setting">
+                <div class="setting__info">
+                  <p class="setting__title">Delete attendance</p>
+                  <p class="setting__desc">Permanently removes every stored attendance record after confirmation.</p>
+                </div>
+                <div class="setting__control">
+                  <button type="button" class="btn btn--danger-ghost btn--sm" id="clear-attendance-btn">
+                    <svg class="icon" aria-hidden="true"><use href="#i-trash" /></svg><span>Clear attendance</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="card card--wide" aria-labelledby="about-title">
+              <div class="card__header">
+                <h2 id="about-title">About</h2>
+                <span class="pill">v1.0.0</span>
+              </div>
+              <p class="setting__desc">
+                Damara Mobile Tracker is a mobile-first web application for PT Damara Rekayasa Solusi.
+                It uses HTML5, CSS3, and vanilla JavaScript ES2022+ with an MVVM architecture,
+                a Proxy-based observable state, and LocalStorage persistence. No frameworks or
+                external libraries are used.
+              </p>
+              <p class="card__note">UTS Mobile Programming project &middot; Built with native browser APIs only.</p>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <a class="nav__link" href="#/dashboard" data-route="dashboard">
+          <svg class="icon" aria-hidden="true"><use href="#i-dashboard" /></svg><span>Home</span>
+        </a>
+        <a class="nav__link" href="#/attendance" data-route="attendance">
+          <svg class="icon" aria-hidden="true"><use href="#i-check-circle" /></svg><span>Attendance</span>
+        </a>
+        <a class="nav__link" href="#/worklogs" data-route="worklogs">
+          <svg class="icon" aria-hidden="true"><use href="#i-clipboard" /></svg><span>Logs</span>
+        </a>
+        <a class="nav__link" href="#/history" data-route="history">
+          <svg class="icon" aria-hidden="true"><use href="#i-clock" /></svg><span>History</span>
+        </a>
+        <a class="nav__link" href="#/settings" data-route="settings">
+          <svg class="icon" aria-hidden="true"><use href="#i-settings" /></svg><span>Settings</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Confirmation dialog -->
+  <div class="modal" id="confirm-modal" hidden>
+    <div class="modal__backdrop" data-modal-dismiss></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+      <span class="modal__icon" aria-hidden="true"><svg class="icon"><use href="#i-alert" /></svg></span>
+      <h2 class="modal__title" id="confirm-title">Delete records?</h2>
+      <p class="modal__message" id="confirm-message">This action cannot be undone.</p>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" id="confirm-cancel">Cancel</button>
+        <button type="button" class="btn btn--danger" id="confirm-ok">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <p style="padding: 24px; font-family: sans-serif;">
+      Damara Mobile Tracker requires JavaScript to run. Please enable JavaScript in your browser.
+    </p>
+  </noscript>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

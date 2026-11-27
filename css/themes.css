@@ -1,0 +1,146 @@
+/* ==========================================================================
+   Damara Mobile Tracker - design tokens
+   Light theme is the default. Dark theme overrides live in [data-theme="dark"].
+   Brand palette is fixed by the brief:
+   #1A73E8 (blue), #0F3D91 (navy), #FFFFFF (white), #BBD4FF (light blue).
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Brand palette */
+  --brand-blue: #1A73E8;
+  --brand-navy: #0F3D91;
+  --brand-white: #FFFFFF;
+  --brand-light-blue: #BBD4FF;
+
+  /* Semantic aliases */
+  --primary: var(--brand-blue);
+  --primary-strong: var(--brand-navy);
+  --primary-soft: var(--brand-light-blue);
+  --on-primary: #FFFFFF;
+  --primary-tint: rgba(26, 115, 232, 0.09);
+  --primary-ring: rgba(26, 115, 232, 0.35);
+  --link: var(--brand-navy);
+  --accent-text: var(--brand-navy);
+
+  /* Surfaces */
+  --bg: #F3F7FD;
+  --bg-elevated: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-muted: #F8FBFF;
+  --surface-sunken: #EBF2FC;
+  --border: #DCE7F6;
+  --border-strong: #C3D5EF;
+
+  /* Text */
+  --text: #0D1B2F;
+  --text-secondary: #45586F;
+  --text-muted: #6A7C93;
+
+  /* Feedback */
+  --success: #0F7A4B;
+  --success-bg: #E1F5EA;
+  --warning: #8A5A00;
+  --warning-bg: #FFF2D2;
+  --danger: #B3261E;
+  --danger-bg: #FCE7E5;
+  --info: var(--brand-navy);
+  --info-bg: #E6EFFC;
+
+  /* Effects */
+  --overlay: rgba(9, 22, 43, 0.55);
+  --shadow-xs: 0 1px 2px rgba(15, 61, 145, 0.06);
+  --shadow-sm: 0 2px 10px rgba(15, 61, 145, 0.08);
+  --shadow-md: 0 12px 32px rgba(15, 61, 145, 0.12);
+  --shadow-lg: 0 28px 64px rgba(9, 22, 43, 0.22);
+  --hero-gradient: linear-gradient(135deg, #0F3D91 0%, #1A73E8 62%, #2F86F6 100%);
+  --hero-glow: radial-gradient(circle at 88% 12%, rgba(187, 212, 255, 0.42), transparent 55%);
+
+  /* Typography and shape */
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, monospace;
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --header-height: 64px;
+  --bottom-nav-height: 70px;
+  --sidebar-width: 268px;
+  --content-max: 1240px;
+  --transition: 160ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   Dark theme
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --primary-tint: rgba(26, 115, 232, 0.16);
+  --primary-ring: rgba(76, 147, 240, 0.45);
+  --link: var(--brand-light-blue);
+  --accent-text: var(--brand-light-blue);
+
+  --bg: #070D18;
+  --bg-elevated: #0C1524;
+  --surface: #101B2D;
+  --surface-muted: #142034;
+  --surface-sunken: #0A1220;
+  --border: #1E2C44;
+  --border-strong: #2C3E5C;
+
+  --text: #EAF1FC;
+  --text-secondary: #B3C2D9;
+  --text-muted: #8B9DB8;
+
+  --success: #63D6A3;
+  --success-bg: rgba(63, 185, 128, 0.16);
+  --warning: #F4C868;
+  --warning-bg: rgba(244, 200, 104, 0.14);
+  --danger: #FF9A90;
+  --danger-bg: rgba(255, 138, 128, 0.15);
+  --info: #BBD4FF;
+  --info-bg: rgba(187, 212, 255, 0.12);
+
+  --overlay: rgba(3, 8, 16, 0.68);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 30px 70px rgba(0, 0, 0, 0.6);
+  --hero-gradient: linear-gradient(135deg, #0B2C6B 0%, #12509E 55%, #1A73E8 100%);
+  --hero-glow: radial-gradient(circle at 88% 12%, rgba(187, 212, 255, 0.22), transparent 55%);
+}
+
+/* Hide the shell until app.js has restored the session and theme. */
+html.booting #app,
+html.booting #login-screen {
+  visibility: hidden;
+}
+
+::selection {
+  background: var(--brand-light-blue);
+  color: var(--brand-navy);
+}
+
+[data-theme="dark"] ::selection {
+  background: var(--brand-blue);
+  color: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition: 0ms;
+  }
+}

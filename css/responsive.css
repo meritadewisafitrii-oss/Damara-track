@@ -1,0 +1,575 @@
+/* ==========================================================================
+   Damara Mobile Tracker - responsive layers
+   Mobile-first: base styles target small screens. Breakpoints add tablet and
+   desktop layouts. The 480px block below is the mandatory exam breakpoint.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Small tablets and large phones
+   -------------------------------------------------------------------------- */
+@media (min-width: 600px) {
+  .content {
+    padding-inline: var(--space-5);
+    gap: var(--space-5);
+  }
+
+  .view {
+    gap: var(--space-5);
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .form__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters__grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  .filters__grid .field--date {
+    grid-column: 1 / 2;
+  }
+
+  .hero__actions {
+    flex-direction: row;
+  }
+
+  .hero__actions .btn {
+    flex: 1 1 0;
+  }
+
+  .card--hero {
+    padding: var(--space-6);
+  }
+
+  .hero__title {
+    font-size: 26px;
+  }
+
+  .user-chip {
+    display: inline-flex;
+  }
+
+  .modal__actions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .modal__actions .btn {
+    width: auto;
+  }
+
+  .setting {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .setting__control {
+    flex: 0 0 auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Tablet
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters__grid {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .filters__grid .field--date {
+    grid-column: auto;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .login__brand {
+    padding: var(--space-6);
+  }
+
+  .login__headline {
+    font-size: 30px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Desktop shell with sidebar
+   -------------------------------------------------------------------------- */
+@media (min-width: 900px) {
+  .app {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow-y: auto;
+    padding: var(--space-4) var(--space-3);
+    background: var(--bg-elevated);
+    border-right: 1px solid var(--border);
+  }
+
+  .sidebar .brand {
+    padding: 6px 10px 14px;
+  }
+
+  .nav--sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    padding-top: var(--space-2);
+  }
+
+  .nav--sidebar .nav__link {
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 11px 12px;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  .nav--sidebar .nav__link .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .nav--sidebar .nav__link:hover {
+    background: var(--surface-sunken);
+    color: var(--text);
+  }
+
+  .nav--sidebar .nav__link[aria-current="page"] {
+    background: var(--primary-tint);
+    color: var(--accent-text);
+  }
+
+  .nav--sidebar .nav__link[aria-current="page"] .icon {
+    color: var(--primary);
+  }
+
+  .sidebar__footer {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 14px 10px 6px;
+    border-top: 1px solid var(--border);
+  }
+
+  .sidebar__meta {
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .theme-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--surface-sunken);
+  }
+
+  .theme-switch__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 34px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--text-muted);
+  }
+
+  .theme-switch__btn .icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .theme-switch__btn[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--accent-text);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .bottom-nav {
+    display: none;
+  }
+
+  .topbar {
+    padding-inline: var(--space-6);
+  }
+
+  .topbar__title {
+    font-size: 21px;
+  }
+
+  .topbar__eyebrow {
+    font-size: 11px;
+  }
+
+  .brand__mark--sm {
+    display: none;
+  }
+
+  .content {
+    padding: var(--space-6) var(--space-6) var(--space-8);
+    gap: var(--space-5);
+  }
+
+  .card {
+    padding: var(--space-5);
+  }
+
+  .grid-2 {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  }
+
+  .grid-2--wide {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .hero__actions {
+    flex: 0 0 auto;
+    flex-direction: column;
+  }
+
+  .hero__actions .btn {
+    flex: none;
+    min-width: 190px;
+  }
+
+  .card--hero {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding: var(--space-6);
+  }
+
+  .toast-region {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+    width: 380px;
+  }
+
+  .login {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+
+  .login__brand {
+    min-height: 100dvh;
+    padding: var(--space-7) var(--space-6);
+  }
+
+  .login__panel {
+    padding: var(--space-6);
+  }
+
+  .login__headline {
+    font-size: 34px;
+  }
+
+  .settings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .settings-grid .card--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Large desktop
+   -------------------------------------------------------------------------- */
+@media (min-width: 1200px) {
+  :root {
+    --sidebar-width: 280px;
+  }
+
+  .content {
+    padding-inline: var(--space-7);
+  }
+
+  .hero__title {
+    font-size: 28px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MANDATORY BREAKPOINT - mobile refinements at 480px and below
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  body {
+    font-size: 14.5px;
+  }
+
+  .topbar {
+    min-height: 58px;
+    padding: 8px 12px;
+  }
+
+  .topbar__eyebrow {
+    display: none;
+  }
+
+  .topbar__title {
+    font-size: 17px;
+  }
+
+  .topbar__actions {
+    gap: 0;
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .content {
+    padding: 12px 12px calc(var(--bottom-nav-height) + 22px);
+    gap: 12px;
+  }
+
+  .view {
+    gap: 12px;
+  }
+
+  .card {
+    padding: 14px;
+    border-radius: var(--radius);
+  }
+
+  .card--hero {
+    padding: 18px;
+    border-radius: var(--radius-lg);
+  }
+
+  .hero__title {
+    font-size: 20px;
+  }
+
+  .hero__meta {
+    font-size: 12px;
+  }
+
+  .hero__actions {
+    width: 100%;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .stat-grid {
+    gap: 8px;
+  }
+
+  .stat {
+    padding: 12px;
+  }
+
+  .stat__value {
+    font-size: 24px;
+  }
+
+  .stat__label {
+    font-size: 10.5px;
+  }
+
+  .stat__hint {
+    font-size: 11px;
+  }
+
+  .stat__icon {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 4px;
+  }
+
+  .card__header h2,
+  .card__header h3 {
+    font-size: 15px;
+  }
+
+  .filters__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .filters__footer {
+    align-items: stretch;
+  }
+
+  .filters__footer .btn {
+    width: 100%;
+  }
+
+  .segmented {
+    display: flex;
+    width: 100%;
+  }
+
+  .segmented__btn {
+    flex: 1;
+  }
+
+  .log-card {
+    padding: 13px;
+  }
+
+  .log-card__head {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .feed__item {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .feed__avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+  }
+
+  .modal {
+    padding: 14px;
+  }
+
+  .modal__dialog {
+    padding: 18px;
+  }
+
+  .modal__actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal__actions .btn {
+    width: 100%;
+  }
+
+  .toast-region {
+    left: 8px;
+    right: 8px;
+    bottom: calc(var(--bottom-nav-height) + 10px + env(safe-area-inset-bottom));
+  }
+
+  .login__panel {
+    padding: 14px 12px 32px;
+  }
+
+  .login__form {
+    padding: 18px;
+    border-radius: var(--radius);
+  }
+
+  .login__brand {
+    padding: 20px 16px;
+  }
+
+  .login__headline {
+    margin-top: 16px;
+    font-size: 22px;
+  }
+
+  .login__features {
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .bottom-nav {
+    padding: 5px 3px calc(5px + env(safe-area-inset-bottom));
+  }
+
+  .bottom-nav .nav__link {
+    font-size: 10px;
+    min-height: 46px;
+  }
+
+  .bottom-nav .nav__link .icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bottom-nav .nav__link {
+    font-size: 9.5px;
+    letter-spacing: 0;
+  }
+
+  .user-chip {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Landscape phones - keep navigation usable without covering content
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 480px) {
+  :root {
+    --bottom-nav-height: 58px;
+  }
+
+  .bottom-nav .nav__link {
+    min-height: 40px;
+    font-size: 10px;
+  }
+
+  .bottom-nav .nav__link .icon {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Print (basic readability for exported reports)
+   -------------------------------------------------------------------------- */
+@media print {
+  .sidebar,
+  .topbar,
+  .bottom-nav,
+  .toast-region,
+  .modal,
+  .filters,
+  .btn {
+    display: none !important;
+  }
+
+  .app {
+    display: block;
+  }
+
+  .card,
+  .log-card {
+    box-shadow: none;
+    border-color: #999999;
+    break-inside: avoid;
+  }
+}
